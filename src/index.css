@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Deep space dark theme */
+    --background: 220 30% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 30% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 30% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Neon Cyan Primary */
+    --primary: 185 100% 50%;
+    --primary-foreground: 220 30% 6%;
+
+    /* Deep Violet Secondary */
+    --secondary: 265 80% 55%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted dark surfaces */
+    --muted: 220 25% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Magenta Accent */
+    --accent: 315 90% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 15%;
+    --ring: 185 100% 50%;
+
+    --radius: 1rem;
+
+    /* Custom Glow Colors */
+    --glow-cyan: 185 100% 50%;
+    --glow-violet: 265 80% 55%;
+    --glow-magenta: 315 90% 60%;
+    --glow-blue: 220 100% 60%;
+
+    /* Glassmorphism */
+    --glass-bg: 220 30% 12% / 0.6;
+    --glass-border: 210 40% 98% / 0.1;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(185 100% 50%), hsl(265 80% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(315 90% 60%), hsl(265 80% 55%));
+    --gradient-dark: linear-gradient(180deg, hsl(220 30% 6%), hsl(220 30% 3%));
+    --gradient-radial: radial-gradient(ellipse at center, hsl(220 30% 12%), hsl(220 30% 6%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 30% 8%), hsl(265 50% 12%), hsl(220 30% 6%));
+
+    /* Shadows */
+    --shadow-glow-cyan: 0 0 30px hsl(185 100% 50% / 0.3);
+    --shadow-glow-violet: 0 0 30px hsl(265 80% 55% / 0.3);
+    --shadow-glow-magenta: 0 0 30px hsl(315 90% 60% / 0.3);
+    --shadow-card: 0 8px 32px hsl(220 30% 0% / 0.4);
+    --shadow-elevated: 0 20px 60px hsl(220 30% 0% / 0.5);
+  }
+
+  .dark {
+    --background: 220 30% 6%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    @apply backdrop-blur-xl border border-white/10;
+    background: hsl(var(--glass-bg));
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl p-6;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-button {
+    @apply glass px-6 py-3 rounded-xl font-medium transition-all duration-300;
+  }
+
+  .glass-button:hover {
+    @apply border-white/20;
+    box-shadow: var(--shadow-glow-cyan);
+  }
+
+  /* Glow Effects */
+  .glow-cyan {
+    box-shadow: var(--shadow-glow-cyan);
+  }
+
+  .glow-violet {
+    box-shadow: var(--shadow-glow-violet);
+  }
+
+  .glow-magenta {
+    box-shadow: var(--shadow-glow-magenta);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 20px hsl(var(--glow-cyan) / 0.5);
+  }
+
+  .text-glow-violet {
+    text-shadow: 0 0 20px hsl(var(--glow-violet) / 0.5);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .gradient-text-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  /* Gradient Backgrounds */
+  .gradient-bg {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-radial-bg {
+    background: var(--gradient-radial);
+  }
+
+  /* Neon Border */
+  .neon-border {
+    @apply relative;
+  }
+
+  .neon-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300;
+    background: var(--gradient-primary);
+    padding: 1px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .neon-border:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Floating Animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  /* Pulse Glow */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+    }
+  }
+
+  /* Shimmer Effect */
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--foreground) / 0.1),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Orb Glow */
+  .orb {
+    @apply absolute rounded-full blur-3xl opacity-30;
+    background: var(--gradient-primary);
+  }
+
+  /* Section Styling */
+  .section-padding {
+    @apply py-24 md:py-32 px-4 md:px-8 lg:px-16;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Input Styling */
+  .input-glass {
+    @apply glass px-4 py-3 rounded-xl w-full text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300;
+  }
+
+  /* Card Hover */
+  .card-hover {
+    @apply transition-all duration-500;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-2;
+    box-shadow: var(--shadow-glow-cyan);
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+
+  .blur-clear {
+    filter: blur(0);
+  }
+}
